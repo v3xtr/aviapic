@@ -1,0 +1,122 @@
+openapi: 3.0.0
+info:
+  title: Profile Service API
+  version: 1.0.0
+  description: API для управления профилем пользователя
+
+servers:
+  - url: http://localhost:8003/api
+
+tags:
+  - name: Profile
+    description: Profile management
+
+paths:
+
+  /profile:
+    get:
+      tags:
+        - Profile
+      summary: Получить профиль пользователя
+      parameters:
+        - in: params
+          name: id
+          required: true
+          schema:
+            type: string
+          description: ID пользователя
+      responses:
+        "200":
+          description: Пользователь найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+        "404":
+          description: Пользователь не найден
+
+  /profile/email:
+    patch:
+      tags:
+        - Profile
+      summary: Изменить email пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - email
+              properties:
+                id:
+                  type: string
+                email:
+                  type: string
+      responses:
+        "200":
+          description: Email обновлен
+
+  /profile/phone:
+    patch:
+      tags:
+        - Profile
+      summary: Изменить телефон пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - phone
+              properties:
+                id:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        "200":
+          description: Телефон обновлен
+
+  /profile/password:
+    patch:
+      tags:
+        - Profile
+      summary: Изменить пароль пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - password
+              properties:
+                id:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Пароль обновлен
+
+components:
+  schemas:
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: uuid-user-id
+        email:
+          type: string
+          example: user@mail.com
+        phone:
+          type: string
+          example: "+49123456789"
